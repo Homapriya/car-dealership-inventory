@@ -3,4 +3,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 dealership.db
+test_dealership.db
 .env
