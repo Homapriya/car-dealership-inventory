@@ -59,7 +59,6 @@ def add_vehicle(
 )
 def get_vehicles(
     db: Session = Depends(get_db),
-    current_user_id: int = Depends(get_current_user_id),
 ):
     vehicles = db.query(Vehicle).all()
 
@@ -81,7 +80,6 @@ def search_vehicles(
     min_price: int | None = None,
     max_price: int | None = None,
     db: Session = Depends(get_db),
-    current_user_id: int = Depends(get_current_user_id),
 ):
     query = db.query(Vehicle)
 
