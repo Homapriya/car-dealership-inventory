@@ -1,0 +1,42 @@
+# =========================
+# Python / Backend
+# =========================
+
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Python environment files
+.env
+.env.*
+
+# Database files
+dealership.db
+test_dealership.db
+*.db
+*.sqlite
+*.sqlite3
+
+
+# =========================
+# Frontend / Node
+# =========================
+
+node_modules/
+dist/
+
+
+# =========================
+# IDE / Editor
+# =========================
+
+.vscode/
+
+
+# =========================
+# OS files
+# =========================
+
+.DS_Store
+Thumbs.db
