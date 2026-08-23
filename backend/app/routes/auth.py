@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import (
     create_access_token,
+    get_current_user,
     hash_password,
     verify_password,
 )
@@ -17,6 +18,10 @@ router = APIRouter(
     tags=["Authentication"],
 )
 
+
+# ============================================================
+# REGISTER
+# ============================================================
 
 @router.post(
     "/register",
@@ -53,7 +58,10 @@ def register_user(
     return user
 
 
-# LOGIN ENDPOINT — ADD THIS BELOW REGISTER
+# ============================================================
+# LOGIN
+# ============================================================
+
 @router.post("/login")
 def login_user(
     form_data: OAuth2PasswordRequestForm = Depends(),
@@ -90,4 +98,20 @@ def login_user(
     return {
         "access_token": access_token,
         "token_type": "bearer",
+    }
+
+
+# ============================================================
+# CURRENT USER
+# ============================================================
+
+@router.get("/me")
+def get_my_profile(
+    current_user=Depends(get_current_user),
+):
+    return {
+        "id": current_user.id,
+        "name": current_user.name,
+        "email": current_user.email,
+        "role": current_user.role,
     }
